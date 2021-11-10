@@ -13,6 +13,8 @@ After that, check if it's correctly installed:
 cargo --version
 ```
 
+Also check if you have all the [dependencies](https://github.com/ouch-org/ouch#dependencies) installed.
+
 ## Installing from repository source
 
 Clone the repository and install it.
