@@ -1,5 +1,7 @@
 Welcome to the ouch wiki!
 
-There is only one page in this wiki:
+There are two pages:
 
-[Page 1 - Compiling And Installing From Source Code](https://github.com/ouch-org/ouch/wiki/Compiling-and-installing-from-source-code)
+[Accessibility with text to speech software](https://github.com/ouch-org/ouch/wiki/Accessibility)
+[Compiling And Installing From Source Code](https://github.com/ouch-org/ouch/wiki/Compiling-and-installing-from-source-code)
+
