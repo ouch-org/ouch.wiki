@@ -1,30 +1,40 @@
-TODO: add info here.
+Ouch has a accessible mode that formats every message in a way that is friendly to Text To Speech (TTS) programs to read, it also outputs less text, so that decompressing huge archives only logs useful pieces of information.
 
-If you are using a Text To Speech software, you should set the ACCESSIBLE environment variable before running Ouch.
+If you also want to make your applications accessible for other people, read this precious post:
 
-Ouch will detect it and display a less polluting amount of text.
+https://bees.substack.com/p/making-hacking-accessible
 
-There are some different ways of doing so.
+The rest of this documents teaches some ways of helping you use Ouch in accessible mode.
 
-## Setting it directly in the current shell session:
+# Setting it up directly:
 
-Type before running Ouch:
-
-```sh
-ACCESSIBLE=1
-```
-
-The value 1 is just an example, but it can be set to anything else.
-
-To unset it:
+The flag way:
 
 ```sh
-ACCESSIBLE=
+ouch --accessible (REST OF COMMAND GOES HERE)
 ```
 
-This is interpreted as the same as an empty string.
+The env var way:
 
-# In your shell's file
+```sh
+ACCESSIBLE= ouch (REST OF COMMAND GOES HERE)
+```
+
+You can create an alias in your shell for always using the flag:
+
+```sh
+alias ouch='ouch --accessible'
+```
+
+Alternatively, you can set this env var in your configuration file:
+
+```sh
+export ACCESSIBLE=1
+```
+
+# Tricks:
+
+You can run these two lines to add the env var automatically to your bash or zsh config, is their files already exist:
 
 ```sh
 [ -f "~/.bashrc" ] && echo "export ACCESSIBLE=1" >> ~/.bashrc
