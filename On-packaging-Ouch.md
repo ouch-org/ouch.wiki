@@ -45,7 +45,7 @@ This tells the script at [`build.rs`](https://github.com/ouch-org/ouch/blob/main
 At the provided folder, in this case, we passed the folder name `artifacts`.
 
 ```sh
-tree artifacts
+$ tree artifacts
 ├── ouch.1             # man page
 ├── ouch-compress.1    # man page - subcommand 'compress'
 ├── ouch-decompress.1  # man page - subcommand 'decompress'
