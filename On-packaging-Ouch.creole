@@ -1,3 +1,9 @@
+This page is for 0.4.0, which has not been released yet, but it's about to.
+
+
+
+
+
 Thanks for your interest in helping Ouch!
 
 This page **can** be edited by anyone, feel free to add more details to it.
@@ -12,6 +18,16 @@ If necessary, you can start a discussion at https://github.com/ouch-org/ouch/dis
 
 - Ouch can now generate its own man pages (used to rely on `help2man`).
 - ENV VAR for building artifacts has changed (see below).
+
+# Download binary or build manually
+
+If you can choose, I recommend your package to download the tarball with everything so that the user does not have to download the nightly toolchain.
+
+# Runtime dependencies
+
+If you're shipping this to _Linux x86_64_, then I strongly recommend downloading (or building) the musl static binary version of ouch, as it does not require any runtime dependencies (huge benefit IMHO).
+
+Otherwise, you'll need runtime dependencies, check https://github.com/ouch-org/ouch#dependencies for a list.
 
 # How to build artifacts
 
