@@ -1,9 +1,3 @@
-This page is for 0.4.0, which has not been released yet, but it's about to.
-
-
-
-
-
 Thanks for your interest in helping Ouch!
 
 This page **can** be edited by anyone, feel free to add more details to it.
