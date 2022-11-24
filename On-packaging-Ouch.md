@@ -13,13 +13,13 @@ If necessary, you can start a discussion at https://github.com/ouch-org/ouch/dis
 - Ouch can now generate its own man pages (used to rely on `help2man`).
 - ENV VAR for building artifacts has changed (see below).
 
-# Download binary or build manually
+# Download binary and build artifacts
 
-If you can choose, I recommend your package to download the tarball with everything so that the user does not have to download the nightly toolchain.
+Check the [releases page](https://github.com/ouch-org/ouch/releases).
 
 # Runtime dependencies
 
-If you're shipping this to _Linux x86_64_, then I strongly recommend downloading (or building) the musl static binary version of ouch, as it does not require any runtime dependencies (huge benefit IMHO).
+If you download the release bundle for the _Linux x86_64_ `musl` target, no dependencies are required.
 
 Otherwise, you'll need runtime dependencies, check https://github.com/ouch-org/ouch#dependencies for a list.
 
@@ -28,15 +28,17 @@ Otherwise, you'll need runtime dependencies, check https://github.com/ouch-org/o
 Run `cargo build` with the `OUCH_ARTIFACTS_FOLDER` env var set.
 
 ```sh
-OUCH_ARTIFACTS_FOLDER=artifacts cargo build
+OUCH_ARTIFACTS_FOLDER=artifacts cargo build --release
 ```
 
-This tells the script at [`build.rs`](https://github.com/ouch-org/ouch/blob/main/build.rs) to:
+Note: using `--release` here is optional, but you might want to use it right away to avoid compiling ouch twice.
+
+The env var tells the script at [`build.rs`](https://github.com/ouch-org/ouch/blob/main/build.rs) to:
 
 - Generate shell completions.
 - Generate man pages.
 
-At the provided folder, in this case, we passed the folder name `artifacts`.
+Inside of the provided folder, in this case, we passed the folder name `artifacts`.
 
 ```sh
 $ tree artifacts
@@ -49,22 +51,4 @@ $ tree artifacts
 ├── ouch.elv           # shell completions for Elvish
 ├── ouch.fish          # shell completions for Fish
 └── _ouch.ps1          # shell completions for PowerShell
-```
-
-# Save time on compiling
-
-If your package builds artifacts (manpage and completions) and then compiles Ouch with optimizations, it might compile the project twice.
-
-```sh
-# To generate manpage and completion artifacts
-OUCH_ARTIFACTS_FOLDER=artifacts cargo build # Builds without optimizations
-
-# To build the end binary
-cargo build --release # Builds with optimization
-```
-
-Instead of this, run the first command with `--release`, this way, Ouch will run both builds in the same profile, as fast as the latter.
-
-```sh
-OUCH_ARTIFACTS_FOLDER=artifacts cargo build --release
 ```
