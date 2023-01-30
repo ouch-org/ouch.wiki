@@ -1,4 +1,4 @@
-Ouch has a accessible mode that formats every message in a way that is friendly to Text To Speech (TTS) programs to read, it also outputs less text, so that decompressing huge archives only logs useful pieces of information.
+Ouch has na accessible mode that formats every message in a way that is friendly to Text To Speech (TTS) programs to read, it also outputs less text, so that decompressing huge archives only logs useful pieces of information.
 
 If you also want to make your applications accessible for other people, read this precious post:
 
